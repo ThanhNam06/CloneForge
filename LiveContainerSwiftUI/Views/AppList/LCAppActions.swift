@@ -35,6 +35,12 @@ extension LCAppListViewController: UIDocumentPickerDelegate, UIAdaptivePresentat
         }
 
         var sectionChildren: [UIMenuElement] = []
+        sectionChildren.append(UIAction(
+            title: "CloneForge: Tao ban sao",
+            image: UIImage(systemName: "square.on.square.on.square.dashed")
+        ) { [weak self] _ in
+            self?.forgeBulkClones(model)
+        })
         if !model.uiIsShared, model.uiSelectedContainer != nil {
             sectionChildren.append(UIAction(
                 title: "lc.appBanner.openDataFolder".loc,
